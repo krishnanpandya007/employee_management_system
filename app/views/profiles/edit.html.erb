@@ -1,0 +1,85 @@
+<% content_for :title, "Editing profile" %>
+
+<% content_for :title, "Edit Profile" %>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <div class="card shadow-lg border-0 rounded-lg">
+        <div class="card-header text-center bg-primary text-white">
+          <h3 class="mb-0">Edit Profile</h3>
+        </div>
+
+        <div class="card-body p-4">
+          <%= form_with(model: @profile, local: true, class: "needs-validation") do |f| %>
+            
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <%= f.label :name, class: "form-label" %>
+                <%= f.text_field :name, class: "form-control" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :age, class: "form-label" %>
+                <%= f.number_field :age, class: "form-control" %>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <%= f.label :designation_id, "Designation", class: "form-label" %>
+                <%= f.collection_select :designation_id, Designation.order(:name), :id, :name, { include_blank: "Select Designation" }, class: "form-select" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :department_id, "Department", class: "form-label" %>
+                <%= f.collection_select :department_id, Department.order(:name), :id, :name, { include_blank: "Select Department" }, class: "form-select" %>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <%= f.label :gender, class: "form-label" %>
+                <%= f.select :gender, options_for_select([["Male"], ["Female"], ["Other"]], @profile.gender), {}, class: "form-select" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :employement_type, "Employment Type", class: "form-label" %>
+                <%= f.select :employement_type, options_for_select([["Full-time"], ["Internship"], ["Part-time"]], @profile.employement_type), {}, class: "form-select" %>
+              </div>
+            </div>
+
+            
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <%= f.label :joined_at, "Date Joined", class: "form-label" %>
+                <%= f.date_field :joined_at, class: "form-control" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :work_experience, "Work Experience (Years)", class: "form-label" %>
+                <%= f.number_field :work_experience, step: 0.1, class: "form-control" %>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <%= f.label :phone, class: "form-label" %>
+                <%= f.text_field :phone, class: "form-control" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :address, class: "form-label" %>
+                <%= f.text_area :address, class: "form-control", rows: 2 %>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-center">
+              <%= f.submit "Update Profile", class: "btn btn-success px-4" %>
+              <%= link_to "Cancel", profile_path(@profile), class: "btn btn-secondary ms-2" %>
+            </div>
+
+          <% end %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

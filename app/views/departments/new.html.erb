@@ -1,0 +1,21 @@
+<% content_for :title, "New department" %>
+
+<div class="d-flex justify-content-center align-items-center vh-90">
+  <div class="card shadow-lg p-4" style="max-width: 400px; width: 100%;">
+    <h2 class="text-center mb-4">EMS | New department</h2>
+
+<%= form_with model: @department, url: departments_path, local: true do |f| %>
+      <div class="mb-3">
+        <%= f.label :name, class: "form-label" %>
+        <%= f.text_field :name, autofocus: true, class: "form-control" %>
+      </div>
+
+      <div class="d-grid">
+        <%= f.submit "Create", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+
+    <div class="mt-3 text-center">
+</div> 
+  </div>
+</div>

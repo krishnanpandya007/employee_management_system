@@ -1,0 +1,47 @@
+<% content_for :title, "New leave application" %>
+
+<div style="max-width: 800px; margin: 5% auto; padding: 2rem; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); background: #fff;">
+
+  <h2 style="text-align:center; margin-bottom: 1.5rem;">Leave application</h2>
+
+<%= form_with model: @leave_application, url: leave_applications_path, local: true do |f| %>
+    <% if @leave_application.errors.any? %>
+      <div id="error_explanation" style="padding: 8px; border: 1px solid red; background-color: #FF000010;border-radius: 8px">
+        <ul>
+          <% @leave_application.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+    <div style="display: flex; gap: 2rem;">
+
+      <!-- Left Column -->
+      <div style="flex: 1;">
+
+
+        <div class="field" style="margin-bottom: 1rem;">
+          <%= f.label :category, "Type" %><br />
+          <%= f.select :category, options_for_select([['Annual'], ['Sick'], ["Casual"]]), {}, style: "width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; background:#fff; font-size:14px;" %>
+        </div>
+
+
+      <div class="field" style="margin-bottom: 1rem;">
+          <%= f.label :description %><br />
+          <%= f.text_area :description, style: "width:100%; padding:8px;" %>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      
+    </div>
+
+    <div class="actions" style="text-align:right; margin-top: 1.5rem;">
+      <%= f.submit "Submit", style: "background:#007bff; color:#fff; border:none; padding:10px 20px; border-radius:5px; cursor:pointer;" %>
+    </div>
+  <% end %>
+
+  <div style="margin-top:1rem; text-align:center;">
+  </div>
+</div>
+

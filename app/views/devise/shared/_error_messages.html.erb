@@ -1,0 +1,12 @@
+<% if resource.errors.any? %>
+  <div id="error_explanation" style="border:1px dashed red;border-radius: 8px;padding: 8px" data-turbo-cache="false">
+    <h6 style="color:red">
+      Error!
+    </h6>
+    <ul>
+      <% resource.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

@@ -1,0 +1,48 @@
+<% content_for :title, "Salaries" %>
+
+<div class="w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <div class="flex justify-between items-center">
+    <%= link_to "New salary", new_salary_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
+  </div>
+
+  <div id="salaries" class="min-w-full divide-y divide-gray-200 space-y-5">
+    <% if @salaries.any? %>
+<div class="container mt-4">
+
+        <div class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>Salaries</h3>
+      <%= link_to "Create Salary", new_salary_path, class: "btn btn-primary" %>
+    </div>
+
+    <table class="table table-hover table-bordered shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th>User</th>
+          <th>Month</th>
+          <th>Base Salary</th>
+          <th>Net Salary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @salaries.each do |sal| %>
+          <tr>
+            <td><%= sal.user.email %></td>
+            <td><%= "#{sal.month}/#{sal.year}" %></td>
+            <td><%= number_to_currency(sal.base_salary) %></td>
+            <td><%= number_to_currency(sal.base_salary + sal.allowances - sal.deductions) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  </div>
+    <% else %>
+      <p class="text-center my-10">No salaries found.</p>
+    <% end %>
+  </div>
+</div>

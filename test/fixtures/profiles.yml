@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  age: 1
+  designation: one
+  department: one
+  gender: MyString
+  employement_type: MyString
+  joined_at: 2025-08-19
+  work_experience: 1.5
+
+two:
+  name: MyString
+  age: 1
+  designation: two
+  department: two
+  gender: MyString
+  employement_type: MyString
+  joined_at: 2025-08-19
+  work_experience: 1.5
